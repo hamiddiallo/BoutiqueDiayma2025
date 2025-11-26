@@ -62,8 +62,8 @@ namespace P2FixAnAppDotNetCode.Models
         public double GetTotalValue()
         {
             // TODO implement the method
-            // DONE OD
-            return GetCartLineList().Sum(x => x.Product.Price);
+            // DONE OD - FIXED: multiply by quantity
+            return GetCartLineList().Sum(x => x.Product.Price * x.Quantity);
         }
 
         /// <summary>
@@ -85,8 +85,8 @@ namespace P2FixAnAppDotNetCode.Models
         public Product FindProductInCartLines(int productId)
         {
             // TODO implement the method
-            // DONE OD
-            return GetCartLineList().Where(x => x.Product.Id == productId).FirstOrDefault().Product;
+            // DONE OD - FIXED: added null-conditional operator to prevent NullReferenceException
+            return GetCartLineList().Where(x => x.Product.Id == productId).FirstOrDefault()?.Product;
         }
 
         /// <summary>
