@@ -1,13 +1,10 @@
----
+# Boutique Diayma
+
 **Étudiant**: Mamadou Abdoul Hamid Diallo  
 **Formation**: M2 - Génie Logiciel et Systèmes d'Information (GLSI)  
 **Institution**: École Supérieure Polytechnique (ESP)  
 **Projet**: P2FixAnAppDotNetCode - Boutique Diayma  
 **Date**: Novembre 2025
-
----
-
-# Boutique Diayma
 
 Application web ASP.NET Core pour la gestion d'une boutique en ligne avec support multilingue (Anglais, Français, **Wolof**).
 
@@ -19,8 +16,6 @@ Application web ASP.NET Core pour la gestion d'une boutique en ligne avec suppor
 - [Améliorations optionnelles](#améliorations-optionnelles)
 - [Structure du projet](#structure-du-projet)
 - [Technologies utilisées](#technologies-utilisées)
-
----
 
 ## 📌 Informations du projet
 
@@ -41,8 +36,6 @@ L'exécutable déployé se trouve dans:
 P2FixAnAppDotNetCode/bin/Release/netcoreapp2.0/win-x64/publish/
 ```
 
----
-
 ## 📝 Réponses aux questions de l'exercice
 
 ### 1. Récupération et exécution du code
@@ -55,8 +48,6 @@ dotnet run --project P2FixAnAppDotNetCode/Diayma.csproj
 
 L'application sera accessible sur: **http://localhost:62929/**
 
----
-
 ### 2. Quels sont les projets de la solution ?
 
 La solution `Diayma.sln` contient **1 projet**:
@@ -67,8 +58,6 @@ La solution `Diayma.sln` contient **1 projet**:
 
 **Chemin**: `P2FixAnAppDotNetCode/Diayma.csproj`
 
----
-
 ### 3. Quelle est la version SDK .NET utilisée par ces projets ?
 
 **Version SDK**: **.NET Core 2.0** (`netcoreapp2.0`)
@@ -78,8 +67,6 @@ Voir le fichier `Diayma.csproj` ligne 4:
 <TargetFramework>netcoreapp2.0</TargetFramework>
 ```
 
----
-
 ### 4. Installation du SDK
 
 Pour installer le SDK .NET Core 2.0:
@@ -87,8 +74,6 @@ Pour installer le SDK .NET Core 2.0:
 - **Vérification**: `dotnet --version`
 
 **Version installée sur ce système**: `2.1.202`
-
----
 
 ### 5. Dépôt GitHub
 
@@ -103,8 +88,6 @@ git remote add origin <URL_DU_DEPOT>
 git branch -M main
 git push -u origin main
 ```
-
----
 
 ### 6. Exploration de l'application - 2 bugs trouvés ✅
 
@@ -127,8 +110,6 @@ return GetCartLineList().Sum(x => x.Product.Price * x.Quantity);
 
 **Impact**: Si un client ajoutait 3 fois un produit à 10€, le total affichait 10€ au lieu de 30€.
 
----
-
 #### 🐛 Bug #2: NullReferenceException potentielle (CRITIQUE)
 
 **Fichier**: `Models/Cart.cs` - Ligne 89  
@@ -148,8 +129,6 @@ return GetCartLineList().Where(x => x.Product.Id == productId).FirstOrDefault()?
 
 **Impact**: L'application plantait avec une `NullReferenceException` si on cherchait un produit inexistant dans le panier.
 
----
-
 ### 7. Points d'arrêt à placer
 
 Pour déboguer l'application, placer des points d'arrêt sur les lignes suivantes:
@@ -161,10 +140,6 @@ Pour déboguer l'application, placer des points d'arrêt sur les lignes suivante
 | `Controllers/OrderController.cs` | 17 | `_cart = pCart;` |
 | `Controllers/CartController.cs` | 15 | `_cart = pCart;` |
 | `Startup.cs` | 20 | `Configuration = configuration;` |
-
-**Note**: Les points d'arrêt sont des marqueurs de débogage dans Visual Studio et n'apparaissent pas dans le code source.
-
----
 
 ### 8. Namespaces, classes et méthodes visités avant l'affichage des produits
 
@@ -232,8 +207,6 @@ Voici le flux d'exécution complet depuis le démarrage jusqu'à l'affichage des
 
 12. **Vue Razor**: `Views/Product/Index.cshtml` - Affichage final de la liste des produits
 
----
-
 ### 9. Déploiement Windows ✅
 
 L'application a été déployée sous forme d'exécutable Windows:
@@ -249,9 +222,7 @@ P2FixAnAppDotNetCode/bin/Release/netcoreapp2.0/win-x64/publish/
 
 **Fichier principal**: `Diayma.exe`
 
-**Lien de partage**: [À ajouter après upload sur Google Drive/OneDrive]
-
----
+**Lien de partage**: [https://drive.google.com/drive/folders/1lbZvNE1M3ZRm21Gr_9jorQFYqcNUWRgw?usp=sharing](https://drive.google.com/drive/folders/1lbZvNE1M3ZRm21Gr_9jorQFYqcNUWRgw?usp=sharing)
 
 ## 🌍 Améliorations optionnelles
 
@@ -280,28 +251,6 @@ Le support de la langue **Wolof** a été ajouté à l'application!
 1. Lancer l'application
 2. Utiliser le sélecteur de langue en haut de la page
 3. Sélectionner "Wolof" pour voir l'interface en Wolof
-
----
-
-### 📦 Commits significatifs à effectuer
-
-Trois commits importants recommandés:
-
-```bash
-# Commit 1: Correction des bugs
-git add P2FixAnAppDotNetCode/Models/Cart.cs
-git commit -m "Fix: Corriger le calcul du total du panier et NullReferenceException"
-
-# Commit 2: Ajout du support Wolof
-git add P2FixAnAppDotNetCode/Startup.cs P2FixAnAppDotNetCode/Resources/Controllers/OrderController.wo.resx
-git commit -m "Feature: Ajouter le support de la langue Wolof"
-
-# Commit 3: Documentation complète
-git add README.md
-git commit -m "Docs: Ajouter documentation complète avec réponses aux questions"
-```
-
----
 
 ## 📁 Structure du projet
 
@@ -339,8 +288,6 @@ BoutiqueDiayma2025/
     └── Diayma.csproj                   # Fichier projet
 ```
 
----
-
 ## 🛠️ Technologies utilisées
 
 | Technologie | Version | Usage |
@@ -351,8 +298,6 @@ BoutiqueDiayma2025/
 | **Microsoft.Extensions.Localization** | 2.1.1 | Internationalisation |
 | **ASP.NET Core Session** | - | Gestion de session |
 
----
-
 ## 🎯 Résumé des réalisations
 
 - ✅ **2 bugs critiques corrigés** dans `Cart.cs`
@@ -361,15 +306,3 @@ BoutiqueDiayma2025/
 - ✅ **Exécutable Windows déployé**
 - ✅ **Points d'arrêt documentés** pour le débogage
 - ✅ **Flux d'exécution tracé** en détail
-
----
-
-## 📞 Contact
-
-**Étudiant**: Mamadou Abdoul Hamid Diallo  
-**Formation**: M2-GLSI  
-**Institution**: ESP (École Supérieure Polytechnique)
-
----
-
-**Projet réalisé dans le cadre de l'exercice P2FixAnAppDotNetCode**
